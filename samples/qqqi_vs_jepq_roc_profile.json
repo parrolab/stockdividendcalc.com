@@ -1,0 +1,10 @@
+{
+  "initial_investment": 100000,
+  "annual_yield_pct": 14.0,
+  "roc_pct": 95.0,
+  "ordinary_tax_rate_pct": 24.0,
+  "ltcg_tax_rate_pct": 15.0,
+  "years": 12,
+  "price_appreciation_pct": 0.0,
+  "non_roc_is_qualified": false
+}
