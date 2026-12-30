@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.11", "3.13"]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Run full unit, adversarial, and fuzzing test suite
+        run: PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -v
+
+      - name: CLI end-to-end smoke checks (exit codes 0 and 2)
+        run: |
+          set -euo pipefail
+          python3 dividend_verify.py --version
+          python3 dividend_verify.py drip --years 10 --json > /dev/null
+          python3 dividend_verify.py roc --profile samples/qqqi_vs_jepq_roc_profile.json --json > /dev/null
+          python3 dividend_verify.py roc --profile samples/qqqi_vs_jepq_roc_profile.json --years 5 --roc-pct 50 --json > /dev/null
+          python3 dividend_verify.py splits samples/schd_3for1_split_sample.csv --json > /dev/null
+          python3 dividend_verify.py yoc --years 20 --no-drip --json > /dev/null
+
+          # Exit 2 on invalid split ratio (must never silently ignore and exit 0)
+          set +e
+          python3 dividend_verify.py splits samples/schd_3for1_split_sample.csv --split-ratio invalid > /dev/null 2>&1
+          rc=$?
+          set -e
+          test "$rc" -eq 2
+
+          # Exit 2 on missing profile file (no raw Python traceback)
+          set +e
+          python3 dividend_verify.py roc --profile /tmp/does_not_exist_profile.json > /dev/null 2>&1
+          rc=$?
+          set -e
+          test "$rc" -eq 2
+
+      - name: Verify zero-dependency package installation & console_scripts
+        run: |
+          set -euo pipefail
+          python3 -m pip install --no-deps .
+          cd /tmp
+          dividend-verify --version
+          dividend-verify roc --profile "$GITHUB_WORKSPACE/samples/qqqi_vs_jepq_roc_profile.json" --json > /dev/null
+          dividend-verify splits "$GITHUB_WORKSPACE/samples/schd_3for1_split_sample.csv" --json > /dev/null

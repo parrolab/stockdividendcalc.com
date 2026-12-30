@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stockdividendcalc-verifier"
+version = "1.0.0"
+description = "Zero-dependency Python CLI to verify US dividend DRIP compounding, split-only backtests (anti-double-counting), IRS Rule 19a-1 ROC cost-basis-to-$0 tax math, and Yield on Cost."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [
+    { name = "ParroLab", email = "parrosun@gmail.com" },
+]
+keywords = [
+    "dividend-calculator",
+    "drip",
+    "etf",
+    "personal-finance",
+    "roc-tax",
+    "rule-19a-1",
+    "schd",
+    "qqqi",
+    "backtest",
+    "yield-on-cost",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Financial and Insurance Industry",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Office/Business :: Financial :: Investment",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/parrolab/stockdividendcalc.com"
+Repository = "https://github.com/parrolab/stockdividendcalc.com"
+Issues = "https://github.com/parrolab/stockdividendcalc.com/issues"
+
+[project.scripts]
+dividend-verify = "dividend_verify:main"
+
+[tool.setuptools]
+py-modules = ["dividend_verify"]
