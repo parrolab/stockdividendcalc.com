@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "stockdividendcalc-verifier"
-version = "1.0.0"
+version = "1.0.1"
 description = "Zero-dependency Python CLI to verify US dividend DRIP compounding, split-only backtests (anti-double-counting), IRS Rule 19a-1 ROC cost-basis-to-$0 tax math, and Yield on Cost."
 readme = "README.md"
 license = { text = "MIT" }

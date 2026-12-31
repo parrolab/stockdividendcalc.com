@@ -27,7 +27,7 @@ Run directly as a standalone script (no install needed):
 git clone https://github.com/parrolab/stockdividendcalc.com.git
 cd stockdividendcalc.com
 
-# Run the full unit, adversarial, and fuzzer verification suite
+# Run the full 32-test unit, extreme ETF hell-scenario, and 2,000-case seeded fuzzer suite
 python3 -m unittest discover -v
 ```
 

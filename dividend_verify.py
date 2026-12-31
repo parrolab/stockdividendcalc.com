@@ -26,7 +26,7 @@ from decimal import Decimal, InvalidOperation, ROUND_HALF_UP, localcontext
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 
 # 12 evenly distributed week numbers in a 52-week year for monthly DCA on weekly-paying ETFs
 MONTHLY_CONTRIBUTION_WEEKS = frozenset({4, 9, 13, 17, 22, 26, 30, 35, 39, 43, 48, 52})
